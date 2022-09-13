@@ -26,11 +26,11 @@ Running uftrace on Android can be done in several ways (context).
     - Android: aosp_cf_x86_phone (aosp_master@eef9850)
     - Kernel: 5.4.6 (stock kernel. custom kernel available)
 
-## General preperation
+## General preparation
 ### Get AOSP image
 
 To compile AOSP, follow instruction under [AOSP Document].   
-For sudo permission in adb shell, build AOSP with `userdebug` or `eng` varients.
+For sudo permission in adb shell, build AOSP with `userdebug` or `eng` variants.
 
 If you're trying to test on cuttlefish Virtual Device, you don't have to compile it. Jump to [Setting up Cuttlefish](#with-cuttlefish-virtual-device).
 
@@ -71,7 +71,7 @@ sudo apt-get install -f
 sudo dpkg -i ../cuttlefish-common_*_amd64.deb
 ```
 2. Get cuttlefish AOSP image from [Android CI]
-    1. From `aosp-master` branch, click aosp_cf_x86_phone `userdebug` varient
+    1. From `aosp-master` branch, click aosp_cf_x86_phone `userdebug` variant
     2. At Artifacts tab, download below files
         - `aosp_cf_x86_phone-img-xxxxxx.zip` 
         - `cvd-host_package.tar.gz`
@@ -123,7 +123,7 @@ uftrace --version
 For using latest feature of uftrace, compile inside termux.   
 Since termux doesn't have `gcc`, use `clang` instead. (gcc available with unofficial repo).
 
-To meet the dependency requirements, install below pacakges.
+To meet the dependency requirements, install below packages.
 - `pkg-config`
 - `libelf`
 - `python`
@@ -166,7 +166,7 @@ uftrace --version
 ### Inside system shell (ADB)
 
 From the Host side, elevate to root permission and execute uftrace under termux directory.  
-(`su` is allowed only on AOSP `phonedebug`, `eng` varient.)
+(`su` is allowed only on AOSP `phonedebug`, `eng` variant.)
 
 ```sh
 # From Host side, type:
