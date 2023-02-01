@@ -6,6 +6,7 @@
   - [Data Format](Data-Format)
   - [TODO Items](TODO)
   - [Testing](Testing)
+  - [Debug Messages](Debug-message-guidelines)
   - [Code Coverage](uftrace-code-coverage)
   - [Korean man page](Korean-man-page)
 - Practical Use Cases
