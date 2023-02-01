@@ -2,7 +2,7 @@
 uftrace has various debug messages to help investigating problems.  The `-v` option is to enable these messages and you can use it multiple times to increase the debug level.  The following is a guideline to choose an appropriate debug level when you add new messages.
 
 1. level 1 (`-v`): Important events for global state changes.  Normally not repeated or at a very low frequency.  We can check this regularly to see what's happening at the very high level.  (Please add something to the level 1 with care!)  For example, it can include what uftrace version is, what's the name of binary it's tracing, which libmcount it uses, dynamic tracing stats and so on.
-2. level 2 (`-vv`): Important events for per-entity state changes like task, module, filter and so on.  Or defailed info for the global events.  It can have multiple events of same kind but for different entities.  Recommended for per-entity stats like how many symbols in a module.  It should not generate overwhelmingly large number of messages.
+2. level 2 (`-vv`): Important events for per-entity state changes like task, module, filter and so on.  Or detailed info for the global events.  It can have multiple events of same kind but for different entities.  Recommended for per-entity stats like how many symbols in a module.  It should not generate overwhelmingly large number of messages.
 3. level 3 (`-vvv`): Detailed info (possibly repeated for many entries).  It should give enough information for debugging in the most cases.  Recommended for enumerating entries in a table.  For example, per-function dynamic patch info, symbol and debug info entries, libmcount rstack changes.
 4. level 4 (`-vvvv`): (Optional) very detailed info.  Anything not included in the previous levels should fall into this category.
 
@@ -34,7 +34,7 @@ uftrace: add field "tid"
 ...
 ```
 
-You can only one message for `plthook` domain.  It'll be different when you pass `plthook:2`.
+You can only read one message for `plthook` domain.  It'll be different when you pass `plthook:2`.
 ```
 $ uftrace --debug-domain uftrace:1,plthook:2 abc
 uftrace: running uftrace v0.13.1 ( x86_64 dwarf python3 luajit tui perf sched dynamic )
