@@ -7,7 +7,7 @@ uftrace has various debug messages to help investigating problems.  The `-v` opt
 4. level 4 (`-vvvv`): (Optional) very detailed info.  Anything not included in the previous levels should fall into this category.
 
 # Debug domains
-uftrace has a number of debug domains to focus on a specific subsystem easily.  The `-v` or `--debug` option sets the same debug level for each domain.  Users can use `--debug-domain` option to set the different debug level for each domain.  The debug domains are defined in the [utils/utils.h](https://github.com/namhyung/uftrace/blob/master/utils/utils.h#L70-L87) header file.  Each source file may define `PR_DOMAIN` and `PR_FMT`(before including the `utils/utils.h`) to setup its debug domain and prefix for the debug messages.  If not, it'd use `uftrace` domain by default.
+uftrace has a number of debug domains to focus on a specific subsystem easily.  The `-v` or `--debug` option sets the same debug level for each domain.  Users can use `--debug-domain` option to set the different debug level for each domain.  The debug domains are defined in the [utils/utils.h](https://github.com/namhyung/uftrace/blob/v0.13/utils/utils.h#L70-L87) header file.  Each source file may define `PR_DOMAIN` and `PR_FMT`(before including the `utils/utils.h`) to setup its debug domain and prefix for the debug messages.  If not, it'd use `uftrace` domain by default.
 
 This is an example debug message for level 1.
 ```
