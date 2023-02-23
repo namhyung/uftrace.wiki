@@ -7,13 +7,24 @@ $ tar xfx llvm-project-12.0.0.src.tar.xz
 $ cd llvm-project-12.0.0
 ```
 
+
 **2. Configuration**
 ```
 $ mkdir build.release.pg.g && cd build.release.pg.g
 
 $ cmake -G Ninja ../llvm -DLLVM_ENABLE_PROJECTS="clang;libcxx;libcxxabi" \
       -DLLVM_TARGETS_TO_BUILD="host;ARM;AArch64" -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS="-pg -g"
+
 ```
+if you want see more detail and non-optimize code flow use Debug build but Debug build require many memory.
+so if you has not enough memory than use gold instead ld.
+
+```
+$ cmake -G Ninja ../llvm -DLLVM_ENABLE_PROJECTS="clang;libcxx;libcxxabi" \
+      -DLLVM_TARGETS_TO_BUILD="host;ARM;AArch64" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_FLAGS="-pg -g" \
+      -DLLVM_USE_LINKER=gold
+```
+
 Reference: https://llvm.org/docs/GettingStarted.html#getting-the-source-code-and-building-llvm
 
 **3. Build clang**
