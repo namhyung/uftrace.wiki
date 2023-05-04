@@ -1,11 +1,15 @@
 **1. Download telegram**
 ```
 $ git clone --recursive https://github.com/vysheng/tg.git
-$ tg
+$ cd tg
 ```
 
 **2. Configuration**
 ```
+# install required packages
+$ sudo apt install libevent-dev libreadline-dev libconfig-dev libjansson-dev
+
+# do configuration
 $ ./configure --disable-liblua
 ```
 
