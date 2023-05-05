@@ -18,11 +18,14 @@ Nightly compiler is required for using -Z flag options.
 ```
 $ rustup install nightly
 $ rustup default nightly
+
+# The rust-toolchain.toml file overrides nightly toolchain so should be discarded.
+$ mv rust-toolchain.toml rust-toolchain.toml.orig
 ```
 
 #### 4. Configure and build deno with uftrace
 ```
-$ export RUSTFLAGS="-Z instrument-mcount -C passes='ee-instrument<post-inline>'"
+$ export RUSTFLAGS="-Z instrument-mcount -C passes=ee-instrument<post-inline>"
 $ cargo build
 ```
 
