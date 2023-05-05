@@ -37,7 +37,7 @@ $ nm ./target/debug/deno | grep mcount
 
 #### 6. Run deno interpreter with uftrace
 ```
-uftrace record ./target/debug/deno run cli/tests/testdata/run/002_hello.ts
+$ uftrace record ./target/debug/deno run cli/tests/testdata/run/002_hello.ts
 $ uftrace replay -t 80ms -F ^deno -F ^tokio
 # DURATION     TID     FUNCTION
             [357474] | deno::main() {
