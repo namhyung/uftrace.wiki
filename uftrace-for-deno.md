@@ -88,7 +88,7 @@ $ uftrace replay -t 80ms -F ^deno -F ^tokio
 #### 7. Generate chrome dump output
 ```
 # record
-$ uftrace record -t 10us ./target/debug/deno run cli/tests/002_hello.ts
+$ uftrace record -t 10us ./target/debug/deno run cli/tests/testdata/run/002_hello.ts
 Hello World
 
 # dump in json format
