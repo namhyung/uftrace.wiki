@@ -37,46 +37,52 @@ $ nm ./target/debug/deno | grep mcount
 
 #### 6. Run deno interpreter with uftrace
 ```
-$ uftrace record ./target/debug/deno run cli/tests/002_hello.ts
-$ uftrace replay -t 100ms -F ^deno -F ^tokio
+uftrace record ./target/debug/deno run cli/tests/testdata/run/002_hello.ts
+$ uftrace replay -t 80ms -F ^deno -F ^tokio
 # DURATION     TID     FUNCTION
-            [ 14101] | deno::main() {
-            [ 14101] |   deno::tokio_util::run_basic() {
-            [ 14101] |     tokio::runtime::Runtime::block_on() {
-            [ 14101] |       tokio::runtime::handle::Handle::enter() {
-            [ 14101] |         tokio::runtime::context::enter() {
-            [ 14101] |           tokio::runtime::Runtime::block_on::_{{closure}}() {
-            [ 14101] |             tokio::runtime::basic_scheduler::BasicScheduler<P>::block_on() {
-            [ 14101] |               tokio::runtime::basic_scheduler::enter() {
-            [ 14101] |                 tokio::macros::scoped_tls::ScopedKey<T>::set() {
-            [ 14101] |                   tokio::runtime::basic_scheduler::enter::_{{closure}}() {
-            [ 14101] |                     tokio::runtime::basic_scheduler::BasicScheduler<P>::block_on::_{{closure}}() {
-            [ 14101] |                       std::thread::local::LocalKey<T>::with() {
-            [ 14101] |                         std::thread::local::LocalKey<T>::try_with() {
-            [ 14101] |                           tokio::coop::with_budget::_{{closure}}() {
-            [ 14101] |                             tokio::runtime::basic_scheduler::BasicScheduler<P>::block_on::_{{closure}}::_{{closure}}() {
-            [ 14101] |                               _<core..pin..Pin<P> as core..future..future..Future>::poll() {
-            [ 14101] |                                 _<core..future..from_generator..GenFuture<T> as core..future..future..Future>::poll() {
-            [ 14101] |                                   deno::run_command::_{{closure}}() {
- 113.479 ms [ 14101] |                                     deno::worker::MainWorker::create();
- 190.676 ms [ 14101] |                                   } /* deno::run_command::_{{closure}} */
- 190.683 ms [ 14101] |                                 } /* _<core..future..from_generator..GenFuture<T> as core..future..future..Future>::poll */
- 190.684 ms [ 14101] |                               } /* _<core..pin..Pin<P> as core..future..future..Future>::poll */
- 190.690 ms [ 14101] |                             } /* tokio::runtime::basic_scheduler::BasicScheduler<P>::block_on::_{{closure}}::_{{closure}} */
- 190.697 ms [ 14101] |                           } /* tokio::coop::with_budget::_{{closure}} */
- 190.703 ms [ 14101] |                         } /* std::thread::local::LocalKey<T>::try_with */
- 190.704 ms [ 14101] |                       } /* std::thread::local::LocalKey<T>::with */
- 190.736 ms [ 14101] |                     } /* tokio::runtime::basic_scheduler::BasicScheduler<P>::block_on::_{{closure}} */
- 190.737 ms [ 14101] |                   } /* tokio::runtime::basic_scheduler::enter::_{{closure}} */
- 190.755 ms [ 14101] |                 } /* tokio::macros::scoped_tls::ScopedKey<T>::set */
- 190.772 ms [ 14101] |               } /* tokio::runtime::basic_scheduler::enter */
- 190.773 ms [ 14101] |             } /* tokio::runtime::basic_scheduler::BasicScheduler<P>::block_on */
- 190.774 ms [ 14101] |           } /* tokio::runtime::Runtime::block_on::_{{closure}} */
- 190.832 ms [ 14101] |         } /* tokio::runtime::context::enter */
- 190.842 ms [ 14101] |       } /* tokio::runtime::handle::Handle::enter */
- 190.842 ms [ 14101] |     } /* tokio::runtime::Runtime::block_on */
- 192.079 ms [ 14101] |   } /* deno::tokio_util::run_basic */
- 225.965 ms [ 14101] | } /* deno::main */
+            [357474] | deno::main() {
+            [357474] |   deno_runtime::tokio_util::run_local() {
+            [357474] |     tokio::task::local::LocalSet::block_on() {
+            [357474] |       tokio::runtime::runtime::Runtime::block_on() {
+            [357474] |         tokio::runtime::scheduler::current_thread::CurrentThread::block_on() {
+            [357474] |           tokio::runtime::scheduler::current_thread::CoreGuard::block_on() {
+            [357474] |             tokio::runtime::scheduler::current_thread::CoreGuard::enter() {
+            [357474] |               tokio::macros::scoped_tls::ScopedKey<T>::set() {
+            [357474] |                 tokio::runtime::scheduler::current_thread::CoreGuard::enter::_{{closure}}() {
+            [357474] |                   tokio::runtime::scheduler::current_thread::CoreGuard::block_on::_{{closure}}() {
+            [357474] |                     tokio::runtime::scheduler::current_thread::Context::enter() {
+            [357474] |                       tokio::runtime::scheduler::current_thread::CoreGuard::block_on::_{{closure}}::_{{closure}}() {
+            [357474] |                         tokio::runtime::scheduler::current_thread::CoreGuard::block_on::_{{closure}}::_{{closure}}::_{{closure}}() {
+            [357474] |                           _<core::pin::Pin<P>>::poll() {
+            [357474] |                             tokio::task::local::LocalSet::run_until::_{{closure}}() {
+            [357474] |                               _<tokio::task::local::RunUntil<T>>::poll() {
+            [357474] |                                 tokio::task::local::LocalSet::with() {
+            [357474] |                                   std::thread::local::LocalKey<T>::with() {
+            [357474] |                                     std::thread::local::LocalKey<T>::try_with() {
+            [357474] |                                       tokio::task::local::LocalSet::with::_{{closure}}() {
+            [357474] |                                         _<tokio::task::local::RunUntil<T>>::poll::_{{closure}}() {
+  94.719 ms [357474] |                                           deno::main::_{{closure}}();
+  94.752 ms [357474] |                                         } /* _<tokio::task::local::RunUntil<T>>::poll::_{{closure}} */
+  94.757 ms [357474] |                                       } /* tokio::task::local::LocalSet::with::_{{closure}} */
+  94.760 ms [357474] |                                     } /* std::thread::local::LocalKey<T>::try_with */
+  94.760 ms [357474] |                                   } /* std::thread::local::LocalKey<T>::with */
+  94.760 ms [357474] |                                 } /* tokio::task::local::LocalSet::with */
+  94.761 ms [357474] |                               } /* _<tokio::task::local::RunUntil<T>>::poll */
+  94.767 ms [357474] |                             } /* tokio::task::local::LocalSet::run_until::_{{closure}} */
+  94.803 ms [357474] |                           } /* _<core::pin::Pin<P>>::poll */
+  94.806 ms [357474] |                         } /* tokio::runtime::scheduler::current_thread::CoreGuard::block_on::_{{closure}}::_{{closure}}::_{{closure}} */
+  94.818 ms [357474] |                       } /* tokio::runtime::scheduler::current_thread::CoreGuard::block_on::_{{closure}}::_{{closure}} */
+  94.821 ms [357474] |                     } /* tokio::runtime::scheduler::current_thread::Context::enter */
+  94.828 ms [357474] |                   } /* tokio::runtime::scheduler::current_thread::CoreGuard::block_on::_{{closure}} */
+  94.831 ms [357474] |                 } /* tokio::runtime::scheduler::current_thread::CoreGuard::enter::_{{closure}} */
+  94.844 ms [357474] |               } /* tokio::macros::scoped_tls::ScopedKey<T>::set */
+  94.852 ms [357474] |             } /* tokio::runtime::scheduler::current_thread::CoreGuard::enter */
+  94.852 ms [357474] |           } /* tokio::runtime::scheduler::current_thread::CoreGuard::block_on */
+  94.871 ms [357474] |         } /* tokio::runtime::scheduler::current_thread::CurrentThread::block_on */
+  94.918 ms [357474] |       } /* tokio::runtime::runtime::Runtime::block_on */
+  94.968 ms [357474] |     } /* tokio::task::local::LocalSet::block_on */
+  96.317 ms [357474] |   } /* deno_runtime::tokio_util::run_local */
+            [357474] |   /* linux:task-exit */
 ```
 
 #### 7. Generate chrome dump output
