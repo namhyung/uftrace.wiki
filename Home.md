@@ -39,8 +39,9 @@ For more information, please refer [INSTALL.md](https://github.com/namhyung/uftr
 * [Tracing Summit 2016 presentation](http://tracingsummit.org/w/images/3/3d/Uftrace_-_TracingSummit_2016.pdf) - presented by Namhyung Kim
 * [CppCon 2017 presentation](https://github.com/CppCon/CppCon2017/blob/master/Tutorials/Understanding%20the%20Runtime%20Behaviors%20of%20C%2B%2B%20Programs%20Using%20uftrace%20Tool/Understanding%20the%20Runtime%20Behaviors%20of%20C%2B%2B%20Programs%20Using%20uftrace%20Tool%20-%20Honggyu%20Kim%20-%20CppCon%202017.pdf) - presented by Honggyu Kim
 * [Open Source Summit Europe 2017 tutorial](https://schd.ws/hosted_files/osseu17/52/Good_bye_printf_hands_on_tutorial_uftrace_function_graph_tracer_C_C%2B%2B.pdf) - presented by Taeung Song
-* [Open Source Summit North America 2017 presentation](http://schd.ws/hosted_files/ossna2017/a0/uftrace-ossna2017.pdf) - by Namhyung
+* [Open Source Summit North America 2017 presentation](http://schd.ws/hosted_files/ossna2017/a0/uftrace-ossna2017.pdf) - by Namhyung Kim
 * [Tracing Summit 2019 presentation](https://tracingsummit.org/w/images/5/5b/Tracingsummit2019-uftrace-kim.pdf) - presented by Namhyung Kim
+* [Black Hat Asia 2023 Arsenal](https://uftrace.github.io/talks/uftrace_BHAS23_Arsenal.pdf) - presented by Honggyu Kim
 
 ## Man pages
 * [uftrace](https://github.com/namhyung/uftrace/blob/master/doc/uftrace.md) - uftrace overview
