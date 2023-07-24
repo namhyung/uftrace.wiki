@@ -9,6 +9,8 @@ Generation complete.
 
 $ sudo update-locale LANG=ko_KR.UTF-8
 
+$ sudo systemctl reboot
+
 $ locale
 LANG=ko_KR.UTF-8
 LANGUAGE=
