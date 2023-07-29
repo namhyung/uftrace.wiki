@@ -30,7 +30,7 @@ LC_ALL=ko_KR.UTF-8
 ```
 Then uftrace has to be installed with `DOCLANG=ko` macro during installation.
 ```
-$ make DOCLANG=ko install
+$ sudo make DOCLANG=ko install
 ```
 It will be ready to show Korean man pages for each command.
 ```
