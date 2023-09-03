@@ -4,6 +4,7 @@ This document is written by [GwanYeong Kim](https://github.com/gy741).
 ```
 $ git clone https://github.com/curl/curl.git
 $ sudo apt install autoconf
+$ sudo apt-get install libtool
 ```
 
 **2. Configuration and Build**
