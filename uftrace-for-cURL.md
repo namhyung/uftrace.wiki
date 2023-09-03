@@ -1,12 +1,14 @@
 This document is written by [GwanYeong Kim](https://github.com/gy741).
 
-**1. Download cURL**
+**1. Download cURL and Dependencies**
 ```
 $ git clone https://github.com/curl/curl.git
+$ sudo apt install autoconf
 ```
 
 **2. Configuration and Build**
 ```
+$ cd curl
 $ ./buildconf
 $ ./configure
 $ make -j4
