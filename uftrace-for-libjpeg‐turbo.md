@@ -43,7 +43,7 @@ $ ffmpeg -i fresia.png -vf scale=1280x1280 input.ppm
 #### 4. Record
 
 ```
-$ uftrace record --no-libcall ./tjexample input.png output.jpg -fastdct
+$ uftrace record --no-libcall ./tjexample input.ppm output.jpg -fastdct
 ```
 
 #### 5. Replay
