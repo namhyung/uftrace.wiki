@@ -39,4 +39,5 @@
   - [parallel sort algorithm](uftrace-for-parallel-sort-algorithm)
   - [LevelDB/RocksDB (YCSB)](uftrace-for-LevelDB-RocksDB-with-YCSB)
   - [Redis](uftrace-for-Redis)
-  - [libjpeg‐turbo](uftrace-for-libjpeg‐turbo)
+  - [libjpeg‐turbo (JPEG)](uftrace-for-libjpeg‐turbo)
+  - [JM (H.264/AVC)](uftrace-for-JM)
