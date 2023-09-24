@@ -114,7 +114,7 @@ $ uftrace replay
 
 ...
 
-         [397196] |       process_data_simple_main() {
+            [397196] |       process_data_simple_main() {
             [397196] |         pre_process_data() {
    2.158 us [397196] |           jsimd_rgb_ycc_convert();
             [397196] |           sep_downsample() {
@@ -143,7 +143,7 @@ $ uftrace replay
 
 ...
 
-         [397196] |           encode_mcu_huff() {
+            [397196] |           encode_mcu_huff() {
    0.110 us [397196] |             jsimd_huff_encode_one_block();
    0.078 us [397196] |             jsimd_huff_encode_one_block();
    0.101 us [397196] |             jsimd_huff_encode_one_block();
