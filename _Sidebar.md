@@ -42,3 +42,4 @@
   - [libjpeg‐turbo (JPEG)](uftrace-for-libjpeg‐turbo)
   - [JM (H.264/AVC)](uftrace-for-JM)
   - [HM (HEVC)](uftrace-for-HM)
+  - [VTM (VVC)](uftrace-for-VTM)
