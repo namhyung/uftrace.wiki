@@ -1,9 +1,9 @@
 This document is written by [Kang Minchul](https://github.com/kangtegong)
 
 
-### Prerequisites
+**Prerequisites**
 
-1. nvcc compiler
+nvcc compiler
 
    ```
    $ nvcc --version
@@ -14,7 +14,7 @@ This document is written by [Kang Minchul](https://github.com/kangtegong)
    Build cuda_11.8.r11.8/compiler.31833905_0
    ```
 
-2. GPU hardware
+GPU hardware
 
    ```
    $ nvidia-smi
@@ -48,7 +48,7 @@ This document is written by [Kang Minchul](https://github.com/kangtegong)
 
    
 
-### Compile Cuda Code with `-pg` option
+**1. Compile Cuda Code with `-pg` option**
 
 
 ```c
@@ -79,7 +79,7 @@ $ nvcc -pg hellocu.cu -o hellocu
 ```
 
 
-### Record the compilied binary with uftrace
+**2. Record the compilied binary with uftrace**
 
 
 ```
@@ -98,7 +98,7 @@ Hello CUDA from GPU!
 
 ```
 
-### uftrace replay output
+**3. replay the recorded data**
 
 ```
 $ uftrace replay
@@ -143,9 +143,9 @@ $ uftrace replay
 ```
 
 
-## Dynamic Tracing the CUDA-Samples
+**Dynamic Tracing the CUDA-Samples**
 
-### Get cuda-samples 
+**1. Get cuda-samples**
 
 ```
 $ git clone https://github.com/NVIDIA/cuda-samples.git
@@ -154,12 +154,14 @@ $ git checkout v11.8 	# checkout to installed CUDA version
 ```
 
 
+**2. make cuda-samples**
+
 ```
 $ sudo make
 ```
 
 
-### check the binary in **cuda-samples/bin/[arch]/linux/release**
+**3. check the binary in cuda-samples/bin/[arch]/linux/release**
 
 ```
 cuda-samples/bin/x86_64/linux/release$ ls
@@ -190,7 +192,7 @@ conjugateGradient                          dmmaTensorCoreGemm              matri
 ```
 
 
-### replay one of them with full dynamic tracing
+**4. replay one of them with full dynamic tracing**
 
 ```
 $ uftrace -P . ./simpleCallback
