@@ -54,7 +54,7 @@ Crash dump is being written to: erl_crash.dump...done
             [ 24096] |   get_default_emulator() {
 ```
 
-(erl) beam.smp
+`erl` execute from beam.smp
 ```
  otp$ export BINDIR=/home/kim/otp/bin/x86_64-pc-linux-gnu && $HOME/uftrace/uftrace record --libmcount-path=$HOME/uftrace /home/kim/otp/bin/x86_64-pc-linux-gnu/beam.smp -- -root /home/kim/otp -bindir /home/kim/otp/bin/x86_64-pc-linux-gnu -progname erl -- -home /home/kim -- -noshell -eval 'io:fwrite("Hello, World!"), init:stop().'
 mcount: /home/kim/uftrace/libmcount/misc.c:85:uftrace_send_message
