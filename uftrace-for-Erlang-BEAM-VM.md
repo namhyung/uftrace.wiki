@@ -1,4 +1,4 @@
-This document is written by Yunseong Kim known as [Paran Lee](https://github.com/paranlee)
+This document is written by [Yunseong Kim](https://github.com/yskelg) known as [Paran Lee](https://github.com/paranlee)
 
 Erlang is a programming language and runtime system for building massively scalable soft real-time systems with requirements on high availability.
 
