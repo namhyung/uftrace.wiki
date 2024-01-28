@@ -45,3 +45,4 @@
   - [VTM (VVC)](uftrace-for-VTM)
   - [CUDA](uftrace-for-CUDA)
   - [Erlang/OTP BEAM](uftrace-for-Erlang-BEAM-VM)
+  - [uftrace on Yocto](uftrace-on-yocto) 
