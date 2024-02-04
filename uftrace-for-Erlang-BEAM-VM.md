@@ -1,3 +1,5 @@
+# uftrace for Erlang BEAM VM
+
 This document is written by [Yunseong Kim](https://github.com/yskelg) known as [Paran Lee](https://github.com/paranlee)
 
 Erlang is a programming language and runtime system for building massively scalable soft real-time systems with requirements on high availability.
@@ -110,3 +112,15 @@ Crash dump is being written to: erl_crash.dump...done
             [ 25214] |         std::allocator::~allocator() {
    0.100 us [ 25214] |           __gnu_cxx::new_allocator::~new_allocator();
 ```
+
+# `Perfetto` for dumped json file
+
+We can use `Perfetto`.
+
+```
+alias uftrace_json="$HOME/uftrace/uftrace dump --libmcount-path=$HOME/uftrace --chrome > dump.json"
+```
+- [dump.zip](https://github.com/namhyung/uftrace/files/14156453/dump.zip)
+- https://ui.perfetto.dev/
+
+![image](https://github.com/namhyung/uftrace/assets/43713967/fae7e3f4-1638-4344-859d-4e0d8d1b38d4)
