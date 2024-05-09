@@ -8,29 +8,36 @@ OTP is a set of Erlang libraries, which consists of the Erlang runtime system, a
 
 BEAM is Virtual Machine that run Erlang and Elixr Programming language.
 
-1. clone Erlang/OTP source code
+## 1. clone Erlang/OTP source code
 
 ```
 git clone https://github.com/erlang/otp.git
 ```
 
-2. build with pg option Erlang/OTP
+## 2. build with pg option Erlang/OTP
 
 ```
 cd otp
 
-export CFLAGS="-g3 -O0 -pg"
-export CXXFLAGS="-g3 -O0 -pg"
+export CFLAGS="-g3 -O0 -fno-omit-frame-pointer -pg"
+export CXXFLAGS="-g3 -O0 -fno-omit-frame-pointer -pg"
+export ERL_TOP=$(pwd)
 
 ./configure
 
-time make -j8 | tee make-build.log
-time ERL_TOP=$(pwd) make -j8 -C erts/emulator debug gcov asan gprof 2>&1 | tee erts_emulator-build.log
-time ERL_TOP=$(pwd) make -j8 -C erts/lib_src debug gcov asan gprof 2>&1 | tee erts_lib_src-build.log
-time ERL_TOP=$(pwd) make -j8 -C lib/crypto/c_src debug gcov asan gprof 2>&1 | tee lib_crypto_c_src-build.log
+time make -j96 | tee make-build.log
+
+make -j96 -C erts/emulator clean
+time make -j96 -C erts/emulator debug asan gprof 2>&1 | tee erts_emulator-build.log
+
+make -j96 -C erts/lib_src clean
+time make -j96 -C erts/lib_src debug asan gprof 2>&1 | tee erts_lib_src-build.log
+
+make -j96 -C lib/crypto/c_src clean
+time make -j96 -C lib/crypto/c_src debug asan gprof 2>&1 | tee lib_crypto_c_src-build.log
 ```
 
-3. Do uftrace!
+## 3. Do uftrace!
 
 `escript`
 
@@ -61,56 +68,52 @@ fac(N) -> N * fac(N-1).
 ```
 Trace the factorial erlang program.
 ```
- otp$ $HOME/uftrace/uftrace record --libmcount-path=$HOME/uftrace bin/escript factorial.erl 3
-mcount: /home/kim/uftrace/libmcount/misc.c:85:uftrace_send_message
- ERROR: writing shmem name to pipe: Bad file descriptor
-erl_child_setup closed
+$ uftrace record --no-sched --no-libcall -N ^std -t 20us bin/escript factorial.erl 3
 
-Crash dump is being written to: erl_crash.dump...done
-
- otp$ uftrace replay
+$ uftrace replay
 # DURATION     TID     FUNCTION
-            [ 24096] | main() {
-            [ 24096] |   emalloc() {
-   1.900 us [ 24096] |     malloc();
-   2.700 us [ 24096] |   } /* emalloc */
-   0.100 us [ 24096] |   strlen();
-   1.300 us [ 24096] |   strcmp();
-   0.300 us [ 24096] |   strncpy();
-            [ 24096] |   get_env() {
-   0.200 us [ 24096] |     getenv();
-   0.300 us [ 24096] |   } /* get_env */
-            [ 24096] |   get_default_emulator() {
-```
-
-`erl` execute oneline code by beam.smp
-```
- otp$ export BINDIR=/home/kim/otp/bin/x86_64-pc-linux-gnu && $HOME/uftrace/uftrace record --libmcount-path=$HOME/uftrace /home/kim/otp/bin/x86_64-pc-linux-gnu/beam.smp -- -root /home/kim/otp -bindir /home/kim/otp/bin/x86_64-pc-linux-gnu -progname erl -- -home /home/kim -- -noshell -eval 'io:fwrite("Hello, World!"), init:stop().'
-mcount: /home/kim/uftrace/libmcount/misc.c:85:uftrace_send_message
- ERROR: writing shmem name to pipe: Bad file descriptor
-erl_child_setup closed
-
-Crash dump is being written to: erl_crash.dump...done
-
- otp$ $HOME/uftrace/uftrace replay
-# DURATION     TID     FUNCTION
-            [ 25214] | _GLOBAL__sub_I_BeamGlobalAssembler::emitPtrs() {
-            [ 25214] |   __static_initialization_and_destruction_0() {
-   0.400 us [ 25214] |     std::allocator::allocator();
-            [ 25214] |     std::map::map() {
-   0.500 us [ 25214] |       std::allocator::allocator();
-            [ 25214] |       std::_Rb_tree::_Rb_tree() {
-   0.300 us [ 25214] |         std::allocator::allocator();
-            [ 25214] |         std::_Rb_tree::_Rb_tree_impl::_Rb_tree_impl() {
-   0.100 us [ 25214] |           std::move();
-   0.800 us [ 25214] |           std::allocator::allocator();
-   0.100 us [ 25214] |           std::_Rb_tree_key_compare::_Rb_tree_key_compare();
-            [ 25214] |           std::_Rb_tree_header::_Rb_tree_header() {
-   0.100 us [ 25214] |             std::_Rb_tree_header::_M_reset();
-   0.300 us [ 25214] |           } /* std::_Rb_tree_header::_Rb_tree_header */
-   1.900 us [ 25214] |         } /* std::_Rb_tree::_Rb_tree_impl::_Rb_tree_impl */
-            [ 25214] |         std::allocator::~allocator() {
-   0.100 us [ 25214] |           __gnu_cxx::new_allocator::~new_allocator();
+            [ 22055] | main() {
+  28.099 ms [ 22055] |   start_epmd_daemon();
+            [ 22055] |   /* linux:task-name (comm="beam.smp") */
+            [ 22055] |   _GLOBAL__sub_I_BeamGlobalAssembler::emitPtrs() {
+ 253.384 us [ 22055] |     __static_initialization_and_destruction_0();
+ 256.612 us [ 22055] |   } /* _GLOBAL__sub_I_BeamGlobalAssembler::emitPtrs */
+            [ 22055] |   main() {
+            [ 22055] |     erl_start() {
+            [ 22055] |       early_init() {
+            [ 22055] |         erts_pre_early_init_cpu_topology() {
+            [ 22055] |           erts_cpu_info_create() {
+            [ 22055] |             erts_cpu_info_update() {
+            [ 22055] |               read_cpu_quota() {
+            [ 22055] |                 get_cgroup_path() {
+  47.290 us [ 22055] |                   get_cgroup_child_path();
+ 102.354 us [ 22055] |                 } /* get_cgroup_path */
+ 126.461 us [ 22055] |               } /* read_cpu_quota */
+ 198.301 us [ 22055] |             } /* erts_cpu_info_update */
+ 199.631 us [ 22055] |           } /* erts_cpu_info_create */
+ 202.694 us [ 22055] |         } /* erts_pre_early_init_cpu_topology */
+            [ 22055] |         erts_sys_pre_init() {
+            [ 22055] |           erts_thr_init() {
+            [ 22055] |             ethr_init() {
+            [ 22055] |               ethr_init_common__() {
+            [ 22055] |                 erts_cpu_info_create() {
+            [ 22055] |                   erts_cpu_info_update() {
+            [ 22055] |                     read_cpu_quota() {
+  38.797 us [ 22055] |                       get_cgroup_path();
+  51.421 us [ 22055] |                     } /* read_cpu_quota */
+  79.093 us [ 22055] |                   } /* erts_cpu_info_update */
+  79.429 us [ 22055] |                 } /* erts_cpu_info_create */
+  86.339 us [ 22055] |               } /* ethr_init_common__ */
+  96.058 us [ 22055] |             } /* ethr_init */
+  97.334 us [ 22055] |           } /* erts_thr_init */
+ 126.595 us [ 22055] |         } /* erts_sys_pre_init */
+            [ 22055] |         erts_early_init_scheduling() {
+  62.984 us [ 22055] |           aux_work_timeout_early_init();
+  70.929 us [ 22055] |         } /* erts_early_init_scheduling */
+            [ 22055] |         erts_alloc_init() {
+ 419.831 us [ 22055] |           erts_mseg_init();
+            [ 22055] |           start_au_allocator() {
+            [ 22055] |             erts_gfalc_start() {
 ```
 
 # `Perfetto` for dumped json file
