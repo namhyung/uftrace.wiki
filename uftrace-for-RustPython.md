@@ -19,7 +19,7 @@ $ rustup default nightly
 ```
 #### 4. Configure and build RustPython with uftrace
 ```
-$ export RUSTFLAGS="-Z instrument-mcount -C passes='ee-instrument<post-inline>'"
+$ export RUSTFLAGS="-Z instrument-mcount -C passes=ee-instrument<post-inline>"
 $ cargo build
 ```
 #### 5. Check the generated binary
