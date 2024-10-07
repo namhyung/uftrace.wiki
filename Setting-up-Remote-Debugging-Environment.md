@@ -251,6 +251,7 @@
     ```json
         "args" : ["live", "--libmcount-path=.", "t-abc"]
     ```
+- The launch.json file applying the above content is as follows.
     
     ```json
     {
