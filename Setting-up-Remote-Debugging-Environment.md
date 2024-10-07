@@ -182,7 +182,7 @@
 
 - If you debug as above, you can see that it ends too early compared to the scale of uftrace code, and the reason for this is as follows.
     - As you may have noticed while following, you can see that `uftrace` internally executes the `fork()` funcion to run a child process, and **GDB does not follow the code of the child process created by `fork()` without separate settings**.
-    - To make GDB follow the code of the child process created by `fork()`, a separate setting `set follow-fork-mode chlid` is needed, and in `VSCode`, you cna set this option by adding an item to `setupCommand` of `launch.json` as follow:
+    - To make GDB follow the code of the child process created by `fork()`, a separate setting `set follow-fork-mode chlid` is needed, and in `VSCode`, you can set this option by adding an item to `setupCommand` of `launch.json` as follow:
 
         ```json
             "setupCommands": [{
