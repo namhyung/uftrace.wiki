@@ -9,7 +9,7 @@
   - [Debug Messages](Debug-message-guidelines)
   - [Code Coverage](uftrace-code-coverage)
   - [Korean man page](Korean-man-page)
-  - [Setting up Remote Debugging Environment] (Setting-up-Remote-Debugging-Environment)
+  - [Setting up Remote Debugging Environment](Setting-up-Remote-Debugging-Environment)
 - Practical Use Cases
   - [GCC](uftrace-for-gcc-compiler)
   - [Clang/LLVM](uftrace-for-Clang-LLVM)
