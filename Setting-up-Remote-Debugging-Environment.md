@@ -108,7 +108,6 @@
 - As shown in the picture below, you can check the current value of variables by hovering the mouse cursor over the variable name or in the `VARIABLES` section on the left side of the VSCode screen.
     
     ![11](https://github.com/user-attachments/assets/9a62104b-8e28-4884-a312-9a754d21a50f)
-    
 
 - Currently, even if you run the debugging, since no agruments corresponding to the `uftrace` command have been given, the program will terminate after following a few lines.
 
@@ -137,6 +136,10 @@
     ```
 
 - You can put the `live t-abc` part above command into `"args"`, and the entire content of `launch.json` is as follows:
+
+    ```json
+        "args" : ["live", "t-abc"]
+    ```
     
     ```json
     {
@@ -149,7 +152,7 @@
             "type" : "cppdbg",
             "request" : "launch",
             "program" : "${workspaceRoot}/uftrace",
-            **"args" : ["live", "t-abc"],**
+            "args" : ["live", "t-abc"],
             "stopAtEntry" : true,
             "cwd" : "${workspaceFolder}",
             "environment": [],
@@ -164,10 +167,11 @@
         }]
     }
     ```
-    - If you want to proceed with tracing using the `record` command, you can change `"live"` to `"record"`.
     
+    - If you want to proceed with tracing using the `record` command, you can change `"live"` to `"record"`.
 
-### 3-2-3. Running uftrace Debugging
+
+### 3-2-3. Start uftrace Debugging
 
 - Due to the `launch.json` set above, this time if you follow it line by line, you can see that it follows to the `command_live()` function in the `cmds/live.c` file.
 - If you keep following line by line, you can see that `uftrace` terminates earlier than expected after following a few lines. This is normal, and it will be explained separetely below.
@@ -179,38 +183,49 @@
 - If you debug as above, you can see that it ends too early compared to the scale of uftrace code, and the reason for this is as follows.
     - As you may have noticed while following, you can see that `uftrace` internally executes the `fork()` funcion to run a child process, and **GDB does not follow the code of the child process created by `fork()` without separate settings**.
     - To make GDB follow the code of the child process created by `fork()`, a separate setting `set follow-fork-mode chlid` is needed, and in `VSCode`, you cna set this option by adding an item to `setupCommand` of `launch.json` as follow:
-    
-    ```json
-    {
-        // Use IntelliSense to learn about possible attributes.
-        // Hover to view descriptions of existing attributes.
-        // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
-        "version": "0.2.0",
-        "configurations": [{
-            "name" : "uftrace debugging",
-            "type" : "cppdbg",
-            "request" : "launch",
-            "program" : "${workspaceRoot}/uftrace",
-            "args" : ["record", "t-abc"],
-            "stopAtEntry" : true,
-            "cwd" : "${workspaceFolder}",
-            "environment": [],
-            "externalConsole": false,
-            "MIMode": "gdb",
-            "miDebuggerPath": "/usr/bin/gdb",
+
+        ```json
             "setupCommands": [{
-                "description": "gdb pretty print",
-                "text" : "-enable-pretty-printing",
-                "ignoreFailures": true
+                ...
             },
-            {   
-                **"description": "The new process is debugged after a fork. The parent process runs unimpeded.",**
-                **"text": "-gdb-set follow-fork-mode child",**
-                **"ignoreFailures": true**
+            {
+                "description": "The new process is debugged after a fork. The parent process runs unimpeded.",
+                "text": "-gdb-set follow-fork-mode child",
+                "ignoreFailures": true
             }]
-        }]
-    }
-    ```
+        ```
+
+        ```json
+        {
+            // Use IntelliSense to learn about possible attributes.
+            // Hover to view descriptions of existing attributes.
+            // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+            "version": "0.2.0",
+            "configurations": [{
+                "name" : "uftrace debugging",
+                "type" : "cppdbg",
+                "request" : "launch",
+                "program" : "${workspaceRoot}/uftrace",
+                "args" : ["record", "t-abc"],
+                "stopAtEntry" : true,
+                "cwd" : "${workspaceFolder}",
+                "environment": [],
+                "externalConsole": false,
+                "MIMode": "gdb",
+                "miDebuggerPath": "/usr/bin/gdb",
+                "setupCommands": [{
+                    "description": "gdb pretty print",
+                    "text" : "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "The new process is debugged after a fork. The parent process runs unimpeded.",
+                    "text": "-gdb-set follow-fork-mode child",
+                    "ignoreFailures": true
+                }]
+            }]
+        }
+        ```
     
 
 ### 3-2-5. Debugging from the `mcount_init()` Function
@@ -232,6 +247,10 @@
 - If the debugger stops at a different location than the breakpoint after modifying the source code inside the `libmcount` directory, you can use the following solution.
 - This issue occurs when uftrace has been previously installed on the system suing the `make install` command. In such cases, while the debugger references the latest modified source code, it still uses the `libmcount.so` file from the system installation rather than the updated version.
 - Add `"--libmcount-path=."` to `args` as shown below:
+
+    ```json
+        "args" : ["live", "--libmcount-path=.", "t-abc"]
+    ```
     
     ```json
     {
@@ -244,7 +263,7 @@
             "type" : "cppdbg",
             "request" : "launch",
             "program" : "${workspaceRoot}/uftrace",
-            **"args" : ["live", "--libmcount-path=.", "t-abc"],**
+            "args" : ["live", "--libmcount-path=.", "t-abc"],
             "stopAtEntry" : true,
             "cwd" : "${workspaceFolder}",
             "environment": [],
