@@ -4,22 +4,22 @@
 
 ### 1-1-1. Installing 'Remote Development Extension'
 
-1. Click on `Extentions` on the left side
+1. Click on `Extensions` on the left side
 2. Search and install `"remote development"`
 
     ![1](https://github.com/user-attachments/assets/1d4031df-80e8-4f29-9e06-b8bb676f7ed3)
 
 ### 1-1-2. Installing 'C/C++ Extension Pack'
 
-1. Click on `Extentions`
-2. Search and install `"C/C++ Extention Pack"`
+1. Click on `Extensions`
+2. Search and install `"C/C++ Extension Pack"`
 
     ![2](https://github.com/user-attachments/assets/0e96e427-b2b6-40b5-8d16-8c02e983c6e7)
 
 ## 1-2. Connecting to Remote Linux environment with VSCode
 
 - Setting up SSH for connecting to remote Linux environment
-    - Open 'Command Palette'(`Ctrl+Shift+P`), type `ssh` and select `Remote-SSH: Add New SSH Host...`
+    - Open 'Command Palette'(`Ctrl+Shift+P`), type `ssh`, and select `Remote-SSH: Add New SSH Host...`
         
         ![3](https://github.com/user-attachments/assets/4b9a1b33-8750-4926-b21f-46eb0774f59a)
         
@@ -27,11 +27,11 @@
         
         ![4](https://github.com/user-attachments/assets/a459c76e-9701-4594-bd4c-564b77eacfec)
       
-    - It doesn't matter which option you choose here; in this case, we select the top option.
+    - It doesn't matter which option you choose; in this case, we select the top option.
         
         ![5](https://github.com/user-attachments/assets/ef2f3227-f52c-4896-925f-574e610ae0a0)
         
-- Viewing code stored in remote Linux environment on local VSCode
+- Viewing code stored in the remote Linux environment on local VSCode
     - Open 'Command Palette'(`Ctrl+Shift+P`), type `ssh` and select `Remote-SSH: Add New SSH Host...`
         
         ![6](https://github.com/user-attachments/assets/b1fc798a-626b-4a6a-bfb6-009ca3361fb8)
