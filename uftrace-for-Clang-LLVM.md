@@ -1,27 +1,25 @@
-**1. Download LLVM Project 12.0.0 and uncompress**
+**1. Download LLVM Project 20.1.8 and uncompress**
 ```
-$ wget https://github.com/llvm/llvm-project/releases/download/llvmorg-12.0.0/llvm-project-12.0.0.src.tar.xz
+$ wget https://github.com/llvm/llvm-project/releases/download/llvmorg-20.1.8/llvm-project-20.1.8.src.tar.xz 
 
-$ tar xfx llvm-project-12.0.0.src.tar.xz
+$ tar xfx llvm-project-20.1.8.src.tar.xz 
 
-$ cd llvm-project-12.0.0
+$ cd llvm-project-20.1.8.src
 ```
-
 
 **2. Configuration**
 ```
 $ mkdir build.release.pg.g && cd build.release.pg.g
 
-$ cmake -G Ninja ../llvm -DLLVM_ENABLE_PROJECTS="clang;libcxx;libcxxabi" \
-      -DLLVM_TARGETS_TO_BUILD="host;ARM;AArch64" -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS="-pg -g"
-
+$ cmake -G Ninja ../llvm -DLLVM_ENABLE_PROJECTS="clang" -DLLVM_ENABLE_RUNTIMES="libcxx;libcxxabi" \
+      -DLLVM_TARGETS_TO_BUILD="host;AArch64" -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS="-pg -g"
 ```
-if you want see more detail and non-optimize code flow use Debug build but Debug build require many memory.
-so if you has not enough memory than use gold instead ld.
 
+If you want see more detail and non-optimize code flow use Debug build but Debug build require many memory.
+In addition, if your system does not have enough memory then gold linker can be used as follows.
 ```
-$ cmake -G Ninja ../llvm -DLLVM_ENABLE_PROJECTS="clang;libcxx;libcxxabi" \
-      -DLLVM_TARGETS_TO_BUILD="host;ARM;AArch64" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_FLAGS="-pg -g" \
+$ cmake -G Ninja ../llvm -DLLVM_ENABLE_PROJECTS="clang" -DLLVM_ENABLE_RUNTIMES="libcxx;libcxxabi" \
+      -DLLVM_TARGETS_TO_BUILD="host;AArch64" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_FLAGS="-pg -g" \
       -DLLVM_USE_LINKER=gold
 ```
 
@@ -37,70 +35,67 @@ $ ninja clang
 $ cd ./bin
 
 $ ./clang
-clang-12: error: no input files
+clang: error: no input files
 
 $ nm clang | grep mcount
-                 U mcount@@GLIBC_2.2.5
+                 U mcount@GLIBC_2.2.5
 ```
 
 **5. Run clang execution with uftrace**
 ```
-$ uftrace -F main -D 2 --no-libcall -- ./clang
-clang-12: error: no input files
-# DURATION     TID     FUNCTION
-            [ 39782] | main() {
-   0.269 us [ 39782] |   clang::noteBottomOfStack();
-  27.025 us [ 39782] |   llvm::InitLLVM::InitLLVM();
-   3.686 us [ 39782] |   llvm::setBugReportMsg();
-   0.082 us [ 39782] |   llvm::SmallVectorImpl::append();
-   7.051 us [ 39782] |   llvm::sys::Process::FixupStandardFileDescriptors();
-   0.548 us [ 39782] |   LLVMInitializeARMTargetInfo();
-   0.763 us [ 39782] |   LLVMInitializeAArch64TargetInfo();
-   0.253 us [ 39782] |   LLVMInitializeX86TargetInfo();
- 140.562 us [ 39782] |   LLVMInitializeARMTarget();
- 120.991 us [ 39782] |   LLVMInitializeAArch64Target();
-  85.000 us [ 39782] |   LLVMInitializeX86Target();
-   9.391 us [ 39782] |   clang::driver::ToolChain::getTargetAndModeFromProgramName();
-   0.276 us [ 39782] |   llvm::vfs::getRealFileSystem();
-   0.487 us [ 39782] |   llvm::cl::ExpandResponseFiles();
-   0.051 us [ 39782] |   llvm::ThreadSafeRefCountedBase::Release();
-  42.694 us [ 39782] |   GetExecutablePath::cxx11();
- 535.016 us [ 39782] |   clang::driver::getDriverOptTable();
-   0.346 us [ 39782] |   llvm::opt::OptTable::ParseArgs();
- 159.267 us [ 39782] |   clang::ParseDiagnosticArgs();
-   0.224 us [ 39782] |   llvm::opt::ArgList::hasFlag();
-   0.247 us [ 39782] |   llvm::opt::InputArgList::~InputArgList();
-   2.254 us [ 39782] |   llvm::errs();
-   0.073 us [ 39782] |   clang::TextDiagnosticPrinter::TextDiagnosticPrinter();
-   0.707 us [ 39782] |   llvm::sys::path::stem();
-   0.114 us [ 39782] |   std::__cxx11::basic_string::_M_construct();
-   0.057 us [ 39782] |   clang::DiagnosticIDs::DiagnosticIDs();
-   0.284 us [ 39782] |   clang::DiagnosticsEngine::DiagnosticsEngine();
-   0.610 us [ 39782] |   clang::ProcessWarningOptions();
-   0.172 us [ 39782] |   std::__cxx11::basic_string::_M_construct();
-  20.206 us [ 39782] |   llvm::sys::getDefaultTargetTriple::cxx11();
-  11.311 us [ 39782] |   clang::driver::Driver::Driver();
-   0.106 us [ 39782] |   llvm::SmallVectorImpl::append();
-   0.376 us [ 39782] |   llvm::sys::path::filename();
-   9.408 us [ 39782] |   llvm::sys::fs::make_absolute();
-   0.322 us [ 39782] |   llvm::sys::path::parent_path();
-   2.278 us [ 39782] |   llvm::sys::fs::access();
-   4.258 us [ 39782] |   llvm::CrashRecoveryContext::Enable();
-   1.262 ms [ 39782] |   clang::driver::Driver::BuildCompilation();
-   0.235 us [ 39782] |   clang::driver::Driver::ExecuteCompilation();
-   0.056 us [ 39782] |   clang::DiagnosticConsumer::finish();
-   0.082 us [ 39782] |   llvm::errs();
-   0.517 us [ 39782] |   llvm::TimerGroup::printAll();
-   0.183 us [ 39782] |   llvm::TimerGroup::clearAll();
-   1.274 us [ 39782] |   clang::driver::Compilation::~Compilation();
-   9.895 us [ 39782] |   clang::driver::Driver::~Driver();
-   1.882 us [ 39782] |   clang::DiagnosticsEngine::~DiagnosticsEngine();
-   0.159 us [ 39782] |   llvm::RefCountedBase::Release();
-   0.200 us [ 39782] |   llvm::RefCountedBase::Release();
-   0.066 us [ 39782] |   std::_Rb_tree::_M_erase();
-   0.103 us [ 39782] |   llvm::BumpPtrAllocatorImpl::~BumpPtrAllocatorImpl();
-  93.122 us [ 39782] |   llvm::InitLLVM::~InitLLVM();
-   2.628 ms [ 39782] | } /* main */
+$ uftrace -F main -D 3 --no-libcall -- ./clang
+clang: error: no input files
+# DURATION     TID      FUNCTION
+            [2353877] | main() {
+            [2353877] |   llvm::InitLLVM::InitLLVM() {
+  11.276 us [2353877] |     llvm::sys::SetOneShotPipeSignalFunction();
+   0.191 us [2353877] |     llvm::PrettyStackTraceEntry::PrettyStackTraceEntry();
+   0.298 us [2353877] |     llvm::EnablePrettyStackTrace();
+   0.105 us [2353877] |     llvm::sys::PrintStackTraceOnErrorSignal();
+   0.389 us [2353877] |     llvm::install_out_of_memory_new_handler();
+  19.934 us [2353877] |   } /* llvm::InitLLVM::InitLLVM */
+            [2353877] |   clang_main() {
+   0.043 us [2353877] |     clang::noteBottomOfStack();
+   0.044 us [2353877] |     llvm::setBugReportMsg();
+   2.370 us [2353877] |     llvm::sys::Process::FixupStandardFileDescriptors();
+   5.644 us [2353877] |     LLVMInitializeAArch64TargetInfo();
+   0.272 us [2353877] |     LLVMInitializeX86TargetInfo();
+ 315.879 us [2353877] |     LLVMInitializeAArch64Target();
+ 151.266 us [2353877] |     LLVMInitializeX86Target();
+  40.793 us [2353877] |     clang::driver::getDriverMode();
+   0.053 us [2353877] |     clang::driver::IsClangCL();
+   6.442 us [2353877] |     clang::driver::expandResponseFiles();
+  25.098 us [2353877] |     GetExecutablePath::cxx11();
+  43.821 us [2353877] |     clang::CreateAndPopulateDiagOpts();
+   0.106 us [2353877] |     llvm::errs();
+   0.070 us [2353877] |     clang::TextDiagnosticPrinter::TextDiagnosticPrinter();
+   0.869 us [2353877] |     llvm::sys::path::stem();
+   2.227 us [2353877] |     clang::DiagnosticIDs::DiagnosticIDs();
+   0.857 us [2353877] |     clang::DiagnosticsEngine::DiagnosticsEngine();
+   0.068 us [2353877] |     llvm::vfs::getRealFileSystem();
+   0.841 us [2353877] |     clang::ProcessWarningOptions();
+   9.846 us [2353877] |     llvm::sys::getDefaultTargetTriple::cxx11();
+  14.915 us [2353877] |     clang::driver::Driver::Driver();
+   0.375 us [2353877] |     clang::driver::ToolChain::getTargetAndModeFromProgramName();
+   0.889 us [2353877] |     SetBackdoorDriverOutputsFromEnvVars();
+   1.735 us [2353877] |     llvm::CrashRecoveryContext::Enable();
+ 551.189 us [2353877] |     clang::driver::Driver::BuildCompilation();
+   0.122 us [2353877] |     llvm::opt::ArgList::getRange();
+   0.291 us [2353877] |     clang::driver::Driver::ExecuteCompilation();
+   0.045 us [2353877] |     clang::DiagnosticConsumer::finish();
+   0.047 us [2353877] |     llvm::errs();
+   8.871 us [2353877] |     llvm::TimerGroup::printAll();
+   0.122 us [2353877] |     llvm::TimerGroup::clearAll();
+   1.266 us [2353877] |     clang::driver::Compilation::~Compilation();
+   4.266 us [2353877] |     clang::driver::Driver::~Driver();
+   1.391 us [2353877] |     clang::DiagnosticsEngine::~DiagnosticsEngine();
+   0.119 us [2353877] |     clang::DiagnosticIDs::~DiagnosticIDs();
+   1.251 ms [2353877] |   } /* clang_main */
+            [2353877] |   llvm::InitLLVM::~InitLLVM() {
+  90.928 us [2353877] |     llvm::llvm_shutdown();
+   0.067 us [2353877] |     llvm::PrettyStackTraceEntry::~PrettyStackTraceEntry();
+  91.401 us [2353877] |   } /* llvm::InitLLVM::~InitLLVM */
+   1.371 ms [2353877] | } /* main */
 ```
 
 **7. Visualized trace output of clang**
